@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Consumo de Água</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 5vh;
+      font-size: 2.5vh;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      background: linear-gradient(to bottom, #007BFF, #FFFFFF);
+    }
+    input, button {
+      padding: 2.5vh;
+      margin: 2.5vh;
+      font-size: 3vh;
+      border: 5px rgb(23, 151, 211) solid;
+      border-radius: 100px;
+    }
+    .resultado {
+      margin-top: 3.5vh;
+      font-size: 3.5vh;
+      font-weight: bold;
+    }
+    #text1 {
+        position: fixed;
+        bottom: 5vh;
+        left: 50vw;
+        transform: translateX(-50%);
+        font-size: 3.5vh;
+        
+    }
+  </style>
+</head>
+<body>
+  <h1 style="color: white;">Quanto de água você gasta no banho?</h1>
+  <p style="color: white;">Digite quantos minutos você ficou no banho:</p>
+  <input type="number" id="minutos" placeholder="Minutos">
+  <button onclick="calcular()">Calcular</button>
+  
+  <div class="resultado" id="resultado"></div>
+
+  <p id="text1">Nosso projeto mostra, de forma prática, quanto de água<br> é gasto em cada banho, para conscientizar sobre o desperdício.</p>
+
+  <script>
+    function calcular() {
+      const minutos = document.getElementById("minutos").value;
+      const litrosPorMinuto = 9; // média de 9 litros por minuto
+      const total = minutos * litrosPorMinuto;
+
+      if (minutos > 0) {
+        document.getElementById("resultado").innerText = 
+          `Você gastou aproximadamente ${total} litros de água.`;
+      } else {
+        document.getElementById("resultado").innerText = 
+          "Digite um valor válido!";
+      }
+    }
+  </script>
+</body>
+</html>
