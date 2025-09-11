@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Calculadora de Consumo de Água</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 5vh;
+        font-size: 2.5vh;
+        height: 100vh;
+        margin: 0;
+        text-align: center;
+        background: linear-gradient(to bottom, #007bff, #ffffff);
+        min-height: 100vh;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+      input,
+      button {
+        padding: 2.5vh;
+        margin: 2.5vh;
+        font-size: 3vh;
+        border: 5px rgb(23, 151, 211) solid;
+        border-radius: 100vw;
+      }
+      .resultado {
+        margin-top: 3.5vh;
+        font-size: 3.5vh;
+        font-weight: bold;
+      }
+      #text1 {
+        bottom: 5vh;
+        left: 50vw;
+        font-size: 3.5vh;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="div1">
+      <h1 style="color: white">A água que você não vê!</h1>
+      <p style="color: white">Digite quantos minutos você ficou no banho:</p>
+      <input type="number" id="minutos" placeholder="Minutos" />
+      <button onclick="calcular()">Calcular</button>
+
+      <div class="resultado" id="resultado"></div>
+
+      <p id="text1">
+        Todas as informações podem variar de casa para casa - Nosso projeto
+        mostra, de forma prática, quanto de água<br />
+        é gasto em cada banho, para conscientizar sobre o desperdício.
+      </p>
+    </div>
+    <div id="div2">
+      <h1>Quanto cada item gasta de água por minuto</h1>
+      <div style="display: flex; align-items: center">
+        <img
+          src="torneira.jpg"
+          alt="torneira"
+          style="border: black solid 3px; border-radius: 15px; float: left"
+        />
+        <p>
+          Uma torneira aberta totalmente gasta de 6 a 20 litros por minuto, 6
+          litros se ela ter arejador e 40 litros por dia se estiver pingando e
+          dependendo da frequencia das gotas. Então fique atento e feche bem a torneira
+        </p>
+      </div>
+      <div style="display: flex; align-items: center">
+        <img
+          src="chuveiro.webp"
+          alt="chuveiro"
+          style="
+            border: black solid 3px;
+            border-radius: 15px;
+            float: left;
+            padding-top: 10px;
+            width: 200px;
+          "
+        />
+        <p class="paragrafs">
+          Um chuveiro gasta em torno de 12 litros por minuto dependendo do
+          modelo e pressão da água. Então pense bem no tempo que voce fica no banho
+        </p>
+      </div>
+    </div>
+
+    <script>
+      function calcular() {
+  const minutos = document.getElementById("minutos").value;
+  const litrosPorMinuto = 9; // média de 9 litros por minuto
+  const total = minutos * litrosPorMinuto;
+
+  if (minutos > 0) {
+    let tamanhoGarrafa = 2; // 0,5 litros por garrafa PET
+    let garrafasDesperd = Math.round(total / tamanhoGarrafa); // arredonda para o número inteiro mais próximo
+
+    document.getElementById(
+      "resultado"
+    ).innerText = `Você gastou aproximadamente ${total} litros de água. Isso equivale a ${garrafasDesperd} garrafas PET 2 Litros.`;
+  } else {
+    document.getElementById("resultado").innerText = "Digite um valor válido!";
+  }
+  if (minutos > 15) 
+  {
+    document.getElementById("resultado").innerText = `Você gastou aproximadamente ${total} litros de água. Isso equivale a ${garrafasDesperd} garrafas PET 2 Litros. Você deveria ficar no banho por menos tempo!`
+  }
+}
+
+    </script>
+  </body>
+</html>
