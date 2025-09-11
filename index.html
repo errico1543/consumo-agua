@@ -7,7 +7,6 @@
       body {
         font-family: Arial, sans-serif;
         text-align: center;
-        padding: 5vh;
         font-size: 2.5vh;
         height: 100vh;
         margin: 0;
@@ -36,6 +35,24 @@
         left: 50vw;
         font-size: 3.5vh;
       }
+      html, body {
+  max-width: 100%;
+  overflow-x: hidden; /* evita que a faixa branca apareça */
+}
+
+body {
+  padding: 2vh; /* diminui o padding para telas pequenas */
+}
+
+div {
+  box-sizing: border-box; /* garante que padding não estoure a largura */
+}
+
+img {
+  max-width: 100%; /* impede imagens de passarem da tela */
+  height: auto;
+}
+
     </style>
   </head>
   <body>
@@ -63,7 +80,7 @@
         />
         <p>
           Uma torneira aberta totalmente gasta de 6 a 20 litros por minuto, 6
-          litros se ela ter arejador e 40 litros por dia se estiver pingando e
+          litros se ela ter arejador e 40 litros por dia se estiver pingando e <br>
           dependendo da frequencia das gotas. Então fique atento e feche bem a torneira
         </p>
       </div>
